@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 5 Mass — Teaching Resources</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0f1923; --card:#162030; --accent:#f5c842; --accent2:#4ecdc4; --accent3:#ff6b6b; --accent4:#a78bfa; --text:#f0f4f8; --muted:#8899aa; --border:#1e3048; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px; }
+  .header { text-align:center; margin-bottom:48px; }
+  .header h1 { font-family:'Syne',sans-serif; font-size:2rem; color:var(--accent); margin-bottom:8px; }
+  .header p { color:var(--muted); font-size:1rem; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; width:100%; max-width:700px; }
+  .lesson-card { background:var(--card); border:2px solid var(--border); border-radius:20px; padding:28px 24px; text-decoration:none; color:var(--text); transition:transform .15s, border-color .15s; display:flex; flex-direction:column; gap:10px; }
+  .lesson-card:hover { transform:translateY(-4px); }
+  .lesson-card.l1 { border-top:4px solid var(--accent); }
+  .lesson-card.l2 { border-top:4px solid var(--accent2); }
+  .lesson-card.l3 { border-top:4px solid var(--accent3); }
+  .lesson-card.l4 { border-top:4px solid var(--accent4); }
+  .lesson-num { font-size:.75rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+  .l1 .lesson-num { color:var(--accent); }
+  .l2 .lesson-num { color:var(--accent2); }
+  .l3 .lesson-num { color:var(--accent3); }
+  .l4 .lesson-num { color:var(--accent4); }
+  .lesson-title { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:800; }
+  .lesson-desc { font-size:.85rem; color:var(--muted); line-height:1.5; }
+  .lesson-arrow { font-size:1.2rem; margin-top:4px; }
+  .l1 .lesson-arrow { color:var(--accent); }
+  .l2 .lesson-arrow { color:var(--accent2); }
+  .l3 .lesson-arrow { color:var(--accent3); }
+  .l4 .lesson-arrow { color:var(--accent4); }
+  .footer { margin-top:40px; font-size:.75rem; color:var(--muted); text-align:center; }
+  @media(max-width:540px) { .grid { grid-template-columns:1fr; } .header h1 { font-size:1.5rem; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>⚖️ Year 5 Mass</h1>
+    <p>Teaching Resources — click a lesson to open</p>
+  </div>
+
+  <div class="grid">
+    <a class="lesson-card l1" href="mass_lesson1_units_scales.html">
+      <div class="lesson-num">Lesson 1</div>
+      <div class="lesson-title">Units of Mass</div>
+      <div class="lesson-desc">mg, g, kg and t — choosing the right unit, sort cards, group weighing</div>
+      <div class="lesson-arrow">→</div>
+    </a>
+    <a class="lesson-card l2" href="mass_lesson2_grams_kilograms.html">
+      <div class="lesson-num">Lesson 2</div>
+      <div class="lesson-title">Grams &amp; Kilograms</div>
+      <div class="lesson-desc">Equivalent representations, place value mat, decimal notation</div>
+      <div class="lesson-arrow">→</div>
+    </a>
+    <a class="lesson-card l3" href="mass_lesson3_tonnes.html">
+      <div class="lesson-num">Lesson 3</div>
+      <div class="lesson-title">Tonnes in Context</div>
+      <div class="lesson-desc">Real-world tonne contexts, converting t ↔ kg, word problems</div>
+      <div class="lesson-arrow">→</div>
+    </a>
+    <a class="lesson-card l4" href="mass_lesson4_problem_solving.html">
+      <div class="lesson-num">Lesson 4</div>
+      <div class="lesson-title">Problem Solving</div>
+      <div class="lesson-desc">RVPSC framework, multi-step problems, mixed units</div>
+      <div class="lesson-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="footer">Year 5 Mathematics · Measurement and Space · Mass unit</div>
+</body>
+</html>
