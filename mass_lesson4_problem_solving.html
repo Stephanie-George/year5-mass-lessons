@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 5 Mass — Lesson 4: Problem Solving</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0f1923;--card:#162030;--accent:#f5c842;--accent2:#4ecdc4;--accent3:#ff6b6b;--accent4:#a78bfa;--text:#f0f4f8;--muted:#8899aa;--border:#1e3048;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+  header{width:100%;background:var(--card);border-bottom:3px solid var(--accent4);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  header h1{font-family:'Syne',sans-serif;font-size:1.4rem;color:var(--accent4);}
+  .progress-wrap{width:100%;max-width:900px;padding:16px 24px 0;}
+  .progress-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px;}
+  .progress-bar{background:#1e3048;border-radius:99px;height:8px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent4),var(--accent2));border-radius:99px;transition:width .5s ease;}
+  .phase-tabs{display:flex;gap:8px;width:100%;max-width:900px;padding:16px 24px 0;flex-wrap:wrap;}
+  .phase-tab{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;padding:6px 16px;border-radius:99px;border:2px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;background:transparent;}
+  .phase-tab[data-phase="ido"].active{background:var(--accent4);border-color:var(--accent4);color:#111;}
+  .phase-tab[data-phase="wedo"].active{background:var(--accent2);border-color:var(--accent2);color:#111;}
+  .phase-tab[data-phase="youdo"].active{background:var(--accent);border-color:var(--accent);color:#111;}
+  main{width:100%;max-width:900px;padding:20px 24px;flex:1;}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:32px 36px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden;min-height:300px;}
+  .card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(167,139,250,.07) 0%,transparent 70%);pointer-events:none;}
+  .q-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .q-num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800;flex-shrink:0;}
+  .q-num.ido{background:var(--accent4);color:#111;}
+  .q-num.wedo{background:var(--accent2);color:#111;}
+  .q-num.youdo{background:var(--accent);color:#111;}
+  .q-meta{display:flex;flex-direction:column;gap:2px;}
+  .q-topic{font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent4);}
+  .q-skill{font-size:.7rem;color:var(--muted);}
+  .sub-badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:99px;}
+  .sub-badge.main{background:rgba(167,139,250,.2);color:var(--accent4);}
+  .sub-badge.p1{background:rgba(78,205,196,.2);color:var(--accent2);}
+  .sub-badge.p2{background:rgba(255,107,107,.2);color:var(--accent3);}
+  .question-text{font-size:1.45rem;font-weight:800;line-height:1.4;white-space:pre-line;}
+  .visual-aid{background:#0c1620;border:1.5px solid var(--border);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;}
+  .rvpsc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;}
+  .rvpsc-step{background:#0c1620;border-radius:10px;padding:12px 8px;text-align:center;border-top:3px solid;}
+  .rvpsc-step:nth-child(1){border-color:#ff6b6b;}
+  .rvpsc-step:nth-child(2){border-color:#f5c842;}
+  .rvpsc-step:nth-child(3){border-color:#4ecdc4;}
+  .rvpsc-step:nth-child(4){border-color:#a78bfa;}
+  .rvpsc-step:nth-child(5){border-color:#74c0fc;}
+  .rvpsc-letter{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;}
+  .rvpsc-step:nth-child(1) .rvpsc-letter{color:#ff6b6b;}
+  .rvpsc-step:nth-child(2) .rvpsc-letter{color:#f5c842;}
+  .rvpsc-step:nth-child(3) .rvpsc-letter{color:#4ecdc4;}
+  .rvpsc-step:nth-child(4) .rvpsc-letter{color:#a78bfa;}
+  .rvpsc-step:nth-child(5) .rvpsc-letter{color:#74c0fc;}
+  .rvpsc-word{font-size:.7rem;font-weight:800;color:var(--text);margin-top:2px;}
+  .rvpsc-desc{font-size:.65rem;color:var(--muted);margin-top:4px;line-height:1.3;}
+  .answer-box{background:linear-gradient(135deg,rgba(167,139,250,.1),rgba(78,205,196,.07));border:2px solid var(--accent4);border-radius:14px;padding:16px 22px;display:none;animation:fadeIn .3s ease;}
+  .answer-box.show{display:block;}
+  .answer-label{font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent4);margin-bottom:6px;}
+  .answer-text{font-size:1.05rem;font-weight:700;line-height:1.6;}
+  .teacher-note{background:rgba(245,200,66,.07);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;font-size:.85rem;color:var(--muted);display:none;}
+  .teacher-note.show{display:block;}
+  .teacher-note strong{color:var(--accent);}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 24px 20px;width:100%;max-width:900px;}
+  .btn-group{display:flex;gap:8px;flex-wrap:wrap;}
+  button{font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;border:none;border-radius:10px;padding:11px 20px;cursor:pointer;transition:transform .1s,opacity .2s;}
+  button:active{transform:scale(.96);}
+  .btn-answer{background:var(--accent4);color:#111;}
+  .btn-note{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+  .btn-prev{background:transparent;border:2px solid var(--border);color:var(--muted);}
+  .btn-next{background:var(--accent2);color:#111;}
+  button:disabled{opacity:.3;cursor:not-allowed;}
+  .q-counter{font-size:.85rem;color:var(--muted);font-weight:700;}
+  .overview-bar{width:100%;max-width:900px;padding:0 24px 24px;display:flex;gap:5px;flex-wrap:wrap;}
+  .dot{width:30px;height:30px;border-radius:8px;background:#1e3048;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:var(--muted);cursor:pointer;transition:all .2s;}
+  .dot.active{background:var(--accent4);border-color:var(--accent4);color:#111;}
+  .dot.visited{border-color:var(--accent2);color:var(--accent2);}
+  .dot.ido-dot{border-color:rgba(167,139,250,.4);}
+  .dot.wedo-dot{border-color:rgba(78,205,196,.35);}
+  .dot.youdo-dot{border-color:rgba(245,200,66,.4);}
+  .whiteboard-hint{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:6px;padding:0 24px 8px;width:100%;max-width:900px;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+  @media(max-width:600px){.card{padding:22px 18px;}.question-text{font-size:1.15rem;}.rvpsc{grid-template-columns:repeat(3,1fr);}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>&#9878;&#65039; Year 5 Mass &#8212; Lesson 4</h1>
+    <div style="font-size:.8rem;color:var(--muted);">Problem Solving with Mass</div>
+  </div>
+  <div style="font-size:.8rem;color:var(--muted);text-align:right;" id="topicTag"></div>
+</header>
+<div class="progress-wrap">
+  <div class="progress-label"><span>Progress</span><span id="progressText"></span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div class="phase-tabs">
+  <button class="phase-tab" data-phase="ido" onclick="jumpToPhase('ido')">&#9733; I Do</button>
+  <button class="phase-tab" data-phase="wedo" onclick="jumpToPhase('wedo')">&#9654; We Do</button>
+  <button class="phase-tab" data-phase="youdo" onclick="jumpToPhase('youdo')">&#9998; You Do</button>
+</div>
+<main>
+  <div class="card">
+    <div class="q-header">
+      <div class="q-num" id="qNum">1</div>
+      <div class="q-meta"><div class="q-topic" id="qTopic"></div><div class="q-skill" id="qSkill"></div></div>
+      <div class="sub-badge" id="subBadge"></div>
+    </div>
+    <div class="question-text" id="questionText"></div>
+    <div class="visual-aid" id="visualAid" style="display:none"></div>
+    <div class="answer-box" id="answerBox"><div class="answer-label">&#10003; Answer</div><div class="answer-text" id="answerText"></div></div>
+    <div class="teacher-note" id="teacherNote"></div>
+  </div>
+</main>
+<div class="whiteboard-hint">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+  <span id="wbHint">Students show RVPSC steps on whiteboards &#8212; reveal answer to check</span>
+</div>
+<div class="controls">
+  <div class="btn-group">
+    <button class="btn-prev" id="btnPrev" onclick="navigate(-1)">&#8592; Prev</button>
+    <button class="btn-next" id="btnNext" onclick="navigate(1)">Next &#8594;</button>
+  </div>
+  <div class="q-counter" id="qCounter"></div>
+  <div class="btn-group">
+    <button class="btn-note" id="btnNote" onclick="toggleNote()">&#128161; Teacher Tip</button>
+    <button class="btn-answer" id="btnAnswer" onclick="toggleAnswer()">Show Answer</button>
+  </div>
+</div>
+<div class="overview-bar" id="overviewBar"></div>
+<script>
+var rvpscVis = '<div class="rvpsc">' +
+  '<div class="rvpsc-step"><div class="rvpsc-letter">R</div><div class="rvpsc-word">Read</div><div class="rvpsc-desc">Read the problem at least twice</div></div>' +
+  '<div class="rvpsc-step"><div class="rvpsc-letter">V</div><div class="rvpsc-word">Visualise</div><div class="rvpsc-desc">Sketch or imagine the situation</div></div>' +
+  '<div class="rvpsc-step"><div class="rvpsc-letter">P</div><div class="rvpsc-word">Plan</div><div class="rvpsc-desc">Identify conversions and operations needed</div></div>' +
+  '<div class="rvpsc-step"><div class="rvpsc-letter">S</div><div class="rvpsc-word">Solve</div><div class="rvpsc-desc">Show every step of working</div></div>' +
+  '<div class="rvpsc-step"><div class="rvpsc-letter">C</div><div class="rvpsc-word">Check</div><div class="rvpsc-desc">Does the answer make sense? Is the unit written?</div></div>' +
+  '</div>';
+
+var questions = [
+  // I DO
+  {phase:'ido', topic:'I Do - RVPSC Framework', skill:'Introduce the problem-solving framework', subType:'main',
+    question:'The RVPSC problem-solving framework:',
+    visual: rvpscVis,
+    answer:'R - <strong>Read</strong> (at least twice)<br>V - <strong>Visualise</strong> (sketch the situation)<br>P - <strong>Plan</strong> (what conversions/operations?)<br>S - <strong>Solve</strong> (show all working)<br>C - <strong>Check</strong> (sensible? unit written?)',
+    note:'Hand out Resource 4D bookmarks. Students keep this visible for the whole lesson.'},
+  {phase:'ido', topic:'I Do - RVPSC Worked Example', skill:'Apply RVPSC to a multi-step mass problem', subType:'main',
+    question:'Worked example - apply each RVPSC step:\n\nFlour: 2.75 kg\nButter: 500 g\nSugar: 1.5 kg\n\nWhat is the total mass in kg?',
+    visual: rvpscVis,
+    answer:'R: Read - mixed units (kg and g)<br>V: Visualise - three ingredients on scales<br>P: Plan - convert 500 g to kg first<br>S: 500 / 1 000 = 0.5 kg | 2.75 + 0.5 + 1.5 = <strong>4.75 kg</strong><br>C: About 5 kg of baking - reasonable',
+    note:'Annotate each RVPSC step on the board. Stress: convert to matching units BEFORE operating.'},
+  {phase:'ido', topic:'I Do - RVPSC Worked Example', skill:'Apply RVPSC with a check for reasonableness', subType:'p1',
+    question:'Worked example:\n\nParcels: 1.2 kg, 850 g, 2.05 kg\n\nIs the total under the 5 kg van limit?',
+    visual: rvpscVis,
+    answer:'P: Convert 850 g to 0.85 kg<br>S: 1.2 + 0.85 + 2.05 = <strong>4.1 kg</strong><br>C: 4.1 is less than 5 kg - <strong>Yes, under the limit</strong>',
+    note:'Students will attempt a similar problem in We Do - this is the modelled version.'},
+  // WE DO
+  {phase:'wedo', topic:'We Do - Class Problem A', skill:'Solve a g and kg multi-step problem as a class', subType:'main',
+    question:'Class Problem - kg and g:\n\nA post office receives parcels:\n1.2 kg, 850 g, and 2.05 kg\n\nStep 1: What conversion do we need first?',
+    answer:'Convert <strong>850 g to kg</strong> first.<br>850 / 1 000 = 0.85 kg<br>Now all values are in kg - safe to add.',
+    note:'Ask students to contribute each RVPSC step. Build the solution collaboratively on the board.'},
+  {phase:'wedo', topic:'We Do - Class Problem A', skill:'Complete the multi-step problem and check', subType:'p1',
+    question:'Class Problem A continued:\n\nNow add the three parcels in kg.\nIs the total under the 5 kg van limit?',
+    answer:'1.2 + 0.85 + 2.05 = <strong>4.1 kg</strong><br>4.1 kg is less than 5 kg - <strong>Yes, within the limit</strong><br>Check: about 4 kg of parcels - reasonable',
+    note:'Emphasise the Check step - does the answer make sense? Encourage estimates before calculating.'},
+  {phase:'wedo', topic:'We Do - Class Problem B', skill:'Solve a t and kg problem with a limit check', subType:'main',
+    question:'Class Problem - kg and t:\n\n4 mining trucks each carry 3.75 t.\nThe bridge limit is 16 000 kg.\n\nDoes the total load exceed the limit?',
+    answer:'4 x 3.75 = 15 t<br>Convert: 15 x 1 000 = 15 000 kg<br>15 000 is less than 16 000 - <strong>No, under the limit</strong>',
+    note:'Build the checklist after this: units converted first? All working shown? Unit in answer? Reasonableness checked?'},
+  {phase:'wedo', topic:'We Do - Extra Practice', skill:'Apply RVPSC to an independent guided problem', subType:'main',
+    question:'Try this one using RVPSC - show each step:\n\nA baker needs 1.5 kg of chocolate,\n750 g of nuts, and 2.25 kg of dried fruit.\n\nWhat is the total mass of ingredients in kg?',
+    answer:'Convert: 750 g / 1 000 = 0.75 kg<br>Add: 1.5 + 0.75 + 2.25 = <strong>4.5 kg</strong><br>Check: about 4 to 5 kg - reasonable',
+    note:'Students attempt on whiteboards first, then share. Look for who remembers to convert before adding.'},
+  // YOU DO
+  {phase:'youdo', topic:'You Do - Problem Set', skill:'Solve multi-step g and kg problems independently', subType:'main',
+    question:'Use RVPSC. Show all steps.\n\nA fruit shop order:\nApples: 3.5 kg\nOranges: 1 250 g\nGrapes: 2.75 kg\n\nWhat is the total mass in kg?',
+    answer:'Convert: 1 250 / 1 000 = 1.25 kg<br>Add: 3.5 + 1.25 + 2.75 = <strong>7.5 kg</strong><br>"The total mass of fruit is 7.5 kg."',
+    note:'Resource 4B style. Check: RVPSC steps shown, all working visible, answer written as a sentence with unit.'},
+  {phase:'youdo', topic:'You Do - Problem Set', skill:'Solve a problem requiring subtraction and conversion', subType:'p1',
+    question:'Use RVPSC. Show all steps.\n\nA delivery van can carry 200 kg.\nIt is loaded with:\n85.5 kg, 72 000 g, and 30.25 kg\n\nHow much more mass can it carry?',
+    answer:'Convert: 72 000 / 1 000 = 72 kg<br>Total loaded: 85.5 + 72 + 30.25 = 187.75 kg<br>Remaining: 200 - 187.75 = <strong>12.25 kg</strong><br>"The van can carry 12.25 more kilograms."',
+    note:'Three-step problem: convert, add, subtract. This is the complexity level of the extension group.'},
+  {phase:'youdo', topic:'You Do - Problem Set', skill:'Solve a tonnes problem with multiple steps', subType:'p2',
+    question:'Use RVPSC. Show all steps.\n\n3 trucks each carry 4.5 t of steel.\n2 trucks each carry 3 250 kg of timber.\n\nWhat is the total mass of all loads in tonnes?',
+    answer:'Steel: 3 x 4.5 = 13.5 t<br>Timber: 2 x 3 250 = 6 500 kg / 1 000 = 6.5 t<br>Total: 13.5 + 6.5 = <strong>20 t</strong><br>"The total mass of all loads is 20 tonnes."',
+    note:'Multi-step with both units. A strong check: 20 t = 20 000 kg - does that feel right for 5 loaded trucks?'},
+  {phase:'youdo', topic:'You Do - Exit Ticket', skill:'Self-assess against success criteria', subType:'main',
+    question:'Exit Ticket - traffic light self-assessment:\n\nI can select the correct unit for a situation.\nI can convert between units within a problem.\nI can record mass with decimals.\nI can explain and justify my reasoning.\n\nColour each one: Green / Amber / Red',
+    answer:'Teacher collects slips to plan follow-up.<br>Look for patterns - if most students are amber on "justify reasoning", plan a short discussion next lesson.',
+    note:'No right/wrong answer - this is a metacognitive reflection tool. Read the slips before the next lesson.'},
+  {phase:'youdo', topic:'You Do - Exit Ticket', skill:'Apply RVPSC to one final problem', subType:'p1',
+    question:'Final challenge - use RVPSC:\n\nA shipping company has 3 containers:\n18.75 t, 22 500 kg, and 15.25 t\n\nThe ship limit is 60 t.\nCan all 3 containers be loaded? Show all working.',
+    answer:'Convert: 22 500 / 1 000 = 22.5 t<br>Total: 18.75 + 22.5 + 15.25 = <strong>56.5 t</strong><br>56.5 is less than 60 - <strong>Yes, all 3 can be loaded</strong><br>"The total mass is 56.5 t, which is under the 60 t limit."',
+    note:'Great final problem - brings together conversion, addition, comparison and a written conclusion.'}
+];
+
+var current=0, answerVisible=false, noteVisible=false;
+var visited={};
+var TOTAL=questions.length;
+
+function phaseStart(p){for(var i=0;i<questions.length;i++){if(questions[i].phase===p)return i;}return 0;}
+function subLabel(t){var m={main:{cls:'main',label:'Teacher Models'},p1:{cls:'p1',label:'Practice 1'},p2:{cls:'p2',label:'Practice 2'}};return m[t]||m.main;}
+
+function render(idx){
+  var q=questions[idx];
+  answerVisible=false;noteVisible=false;
+  var qNum=document.getElementById('qNum');
+  qNum.textContent=idx+1;
+  qNum.className='q-num '+q.phase;
+  document.getElementById('qTopic').textContent=q.topic;
+  document.getElementById('qSkill').textContent=q.skill;
+  document.getElementById('topicTag').textContent=q.topic;
+  document.getElementById('questionText').textContent=q.question;
+  var sb=subLabel(q.subType);
+  var badge=document.getElementById('subBadge');
+  badge.className='sub-badge '+sb.cls;
+  badge.textContent=sb.label;
+  var va=document.getElementById('visualAid');
+  if(q.visual){va.innerHTML=q.visual;va.style.display='flex';}else{va.style.display='none';}
+  document.getElementById('answerBox').classList.remove('show');
+  document.getElementById('answerText').innerHTML=q.answer;
+  document.getElementById('teacherNote').classList.remove('show');
+  document.getElementById('teacherNote').innerHTML='<strong>Teacher tip:</strong> '+q.note;
+  var isIdo=q.phase==='ido';
+  document.getElementById('wbHint').style.display=isIdo?'none':'';
+  document.getElementById('btnNote').style.display=isIdo?'none':'';
+  document.getElementById('btnAnswer').textContent=isIdo?'Reveal':'Show Answer';
+  document.getElementById('btnPrev').disabled=idx===0;
+  document.getElementById('btnNext').disabled=idx===TOTAL-1;
+  var pct=((idx+1)/TOTAL)*100;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=(idx+1)+' of '+TOTAL;
+  document.getElementById('qCounter').textContent='Q'+(idx+1)+' / '+TOTAL;
+  document.querySelectorAll('.phase-tab').forEach(function(t){t.classList.toggle('active',t.dataset.phase===q.phase);});
+  updateDots(idx);
+  visited[idx]=true;
+}
+function toggleAnswer(){answerVisible=!answerVisible;document.getElementById('answerBox').classList.toggle('show',answerVisible);document.getElementById('btnAnswer').textContent=answerVisible?'Hide':'Show Answer';}
+function toggleNote(){noteVisible=!noteVisible;document.getElementById('teacherNote').classList.toggle('show',noteVisible);document.getElementById('btnNote').textContent=noteVisible?'Hide Tip':'Teacher Tip';}
+function navigate(dir){current=Math.max(0,Math.min(TOTAL-1,current+dir));render(current);}
+function jumpToPhase(p){current=phaseStart(p);render(current);}
+function jumpTo(idx){current=idx;render(idx);}
+function buildDots(){
+  var bar=document.getElementById('overviewBar');
+  bar.innerHTML=questions.map(function(q,i){return '<div class="dot '+q.phase+'-dot" id="dot'+i+'" onclick="jumpTo('+i+')">'+(i+1)+'</div>';}).join('');
+}
+function updateDots(active){
+  questions.forEach(function(_,i){var d=document.getElementById('dot'+i);d.classList.toggle('active',i===active);d.classList.toggle('visited',visited[i]&&i!==active);});
+}
+buildDots();
+render(0);
+</script>
+</body>
+</html>

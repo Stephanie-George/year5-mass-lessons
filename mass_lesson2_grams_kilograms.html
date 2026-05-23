@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 5 Mass — Lesson 2: Grams & Kilograms</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0f1923; --card:#162030; --accent:#f5c842; --accent2:#4ecdc4; --accent3:#ff6b6b; --accent4:#a78bfa; --text:#f0f4f8; --muted:#8899aa; --border:#1e3048; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  header { width:100%; background:var(--card); border-bottom:3px solid var(--accent2); padding:16px 32px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  header h1 { font-family:'Syne',sans-serif; font-size:1.4rem; color:var(--accent2); }
+  header .meta { font-size:.8rem; color:var(--muted); text-align:right; }
+  .progress-wrap { width:100%; max-width:900px; padding:16px 24px 0; }
+  .progress-label { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-bottom:6px; }
+  .progress-bar { background:#1e3048; border-radius:99px; height:8px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--accent4),var(--accent2)); border-radius:99px; transition:width .5s ease; }
+  .phase-tabs { display:flex; gap:8px; width:100%; max-width:900px; padding:16px 24px 0; flex-wrap:wrap; }
+  .phase-tab { font-family:'Syne',sans-serif; font-size:.75rem; font-weight:700; padding:6px 16px; border-radius:99px; border:2px solid var(--border); color:var(--muted); cursor:pointer; transition:all .2s; background:transparent; }
+  .phase-tab[data-phase="ido"].active   { background:var(--accent4); border-color:var(--accent4); color:#111; }
+  .phase-tab[data-phase="wedo"].active  { background:var(--accent2); border-color:var(--accent2); color:#111; }
+  .phase-tab[data-phase="youdo"].active { background:var(--accent);  border-color:var(--accent);  color:#111; }
+  main { width:100%; max-width:900px; padding:20px 24px; flex:1; }
+  .card { background:var(--card); border:2px solid var(--border); border-radius:20px; padding:32px 36px; display:flex; flex-direction:column; gap:20px; position:relative; overflow:hidden; min-height:300px; }
+  .card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; background:radial-gradient(circle,rgba(167,139,250,.07) 0%,transparent 70%); pointer-events:none; }
+  .q-header { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .q-num { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:.95rem; font-weight:800; flex-shrink:0; }
+  .q-num.ido   { background:var(--accent4); color:#111; }
+  .q-num.wedo  { background:var(--accent2); color:#111; }
+  .q-num.youdo { background:var(--accent);  color:#111; }
+  .q-meta { display:flex; flex-direction:column; gap:2px; }
+  .q-topic { font-size:.75rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--accent4); }
+  .q-skill { font-size:.7rem; color:var(--muted); }
+  .sub-badge { display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:3px 10px; border-radius:99px; }
+  .sub-badge.main { background:rgba(167,139,250,.2); color:var(--accent4); }
+  .sub-badge.p1   { background:rgba(78,205,196,.2);  color:var(--accent2); }
+  .sub-badge.p2   { background:rgba(255,107,107,.2); color:var(--accent3); }
+  .sub-badge.p3   { background:rgba(245,200,66,.2);  color:var(--accent); }
+  .question-text { font-size:1.5rem; font-weight:800; line-height:1.4; white-space:pre-line; }
+  .visual-aid { background:#0c1620; border:1.5px solid var(--border); border-radius:12px; padding:20px 24px; display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap; }
+
+  /* Place value mat */
+  .pv-mat { display:flex; gap:0; border:2px solid var(--border); border-radius:12px; overflow:hidden; }
+  .pv-col { display:flex; flex-direction:column; align-items:center; min-width:80px; }
+  .pv-header { background:#1e3048; padding:8px 12px; font-family:'Syne',sans-serif; font-weight:800; font-size:.85rem; width:100%; text-align:center; border-bottom:2px solid var(--border); }
+  .pv-header.kg-h { color:var(--accent); }
+  .pv-header.g-h  { color:var(--accent2); }
+  .pv-value { padding:14px 12px; font-size:1.4rem; font-weight:800; font-family:'Syne',sans-serif; color:var(--text); min-height:60px; display:flex; align-items:center; justify-content:center; }
+  .pv-divider { width:3px; background:var(--border); }
+  .arrow-label { font-size:.8rem; color:var(--muted); text-align:center; font-weight:700; }
+
+  /* Equivalence pair display */
+  .equiv-pair { display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .equiv-box { background:#0c1620; border:2px solid var(--border); border-radius:10px; padding:14px 24px; font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:800; text-align:center; }
+  .equiv-box.grams { border-color:var(--accent2); color:var(--accent2); }
+  .equiv-box.kg    { border-color:var(--accent);  color:var(--accent); }
+  .equiv-eq { font-size:1.5rem; font-weight:800; color:var(--muted); }
+
+  .options-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .option { background:#0c1620; border:2px solid var(--border); border-radius:10px; padding:12px 16px; font-size:.95rem; font-weight:700; }
+  .answer-box { background:linear-gradient(135deg,rgba(245,200,66,.1),rgba(167,139,250,.07)); border:2px solid var(--accent2); border-radius:14px; padding:16px 22px; display:none; animation:fadeIn .3s ease; }
+  .answer-box.show { display:block; }
+  .answer-label { font-size:.68rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--accent2); margin-bottom:6px; }
+  .answer-text { font-size:1.05rem; font-weight:700; line-height:1.6; }
+  .teacher-note { background:rgba(255,107,107,.07); border-left:4px solid var(--accent3); border-radius:8px; padding:12px 16px; font-size:.85rem; color:var(--muted); display:none; }
+  .teacher-note.show { display:block; }
+  .teacher-note strong { color:var(--accent3); }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:0 24px 20px; width:100%; max-width:900px; }
+  .btn-group { display:flex; gap:8px; flex-wrap:wrap; }
+  button { font-family:'Nunito',sans-serif; font-weight:800; font-size:.88rem; border:none; border-radius:10px; padding:11px 20px; cursor:pointer; transition:transform .1s,opacity .2s; }
+  button:active { transform:scale(.96); }
+  .btn-answer { background:var(--accent2); color:#111; }
+  .btn-note   { background:transparent; border:2px solid var(--accent3); color:var(--accent3); }
+  .btn-prev   { background:transparent; border:2px solid var(--border); color:var(--muted); }
+  .btn-next   { background:var(--accent4); color:#111; }
+  button:disabled { opacity:.3; cursor:not-allowed; }
+  .q-counter { font-size:.85rem; color:var(--muted); font-weight:700; }
+  .overview-bar { width:100%; max-width:900px; padding:0 24px 24px; display:flex; gap:5px; flex-wrap:wrap; }
+  .dot { width:30px; height:30px; border-radius:8px; background:#1e3048; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:.62rem; font-weight:800; color:var(--muted); cursor:pointer; transition:all .2s; }
+  .dot.active  { background:var(--accent2); border-color:var(--accent2); color:#111; }
+  .dot.visited { border-color:var(--accent4); color:var(--accent4); }
+  .dot.ido-dot   { border-color:rgba(167,139,250,.4); }
+  .dot.wedo-dot  { border-color:rgba(78,205,196,.35); }
+  .dot.youdo-dot { border-color:rgba(245,200,66,.4); }
+  .whiteboard-hint { font-size:.75rem; color:var(--muted); display:flex; align-items:center; gap:6px; padding:0 24px 8px; width:100%; max-width:900px; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);} }
+  @media(max-width:600px) { .card{padding:22px 18px;} .question-text{font-size:1.2rem;} .options-grid{grid-template-columns:1fr;} .pv-col{min-width:60px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚖️ Year 5 Mass — Lesson 2</h1>
+    <div style="font-size:.8rem;color:var(--muted);">Grams &amp; Kilograms — Equivalent Representations</div>
+  </div>
+  <div class="meta" id="topicTag"></div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label"><span>Progress</span><span id="progressText"></span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="phase-tabs">
+  <button class="phase-tab" data-phase="ido"   onclick="jumpToPhase('ido')">★ I Do</button>
+  <button class="phase-tab" data-phase="wedo"  onclick="jumpToPhase('wedo')">▸ We Do</button>
+  <button class="phase-tab" data-phase="youdo" onclick="jumpToPhase('youdo')">✎ You Do</button>
+</div>
+
+<main>
+  <div class="card">
+    <div class="q-header">
+      <div class="q-num" id="qNum">1</div>
+      <div class="q-meta"><div class="q-topic" id="qTopic"></div><div class="q-skill" id="qSkill"></div></div>
+      <div class="sub-badge" id="subBadge"></div>
+    </div>
+    <div class="question-text" id="questionText"></div>
+    <div class="visual-aid" id="visualAid" style="display:none"></div>
+    <div class="options-grid" id="optionsGrid" style="display:none"></div>
+    <div class="answer-box" id="answerBox"><div class="answer-label">✓ Answer</div><div class="answer-text" id="answerText"></div></div>
+    <div class="teacher-note" id="teacherNote"></div>
+  </div>
+</main>
+
+<div class="whiteboard-hint">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+  <span id="wbHint">Students write answers on mini whiteboards — reveal answer to check</span>
+</div>
+
+<div class="controls">
+  <div class="btn-group">
+    <button class="btn-prev" id="btnPrev" onclick="navigate(-1)">← Prev</button>
+    <button class="btn-next" id="btnNext" onclick="navigate(1)">Next →</button>
+  </div>
+  <div class="q-counter" id="qCounter"></div>
+  <div class="btn-group">
+    <button class="btn-note" id="btnNote" onclick="toggleNote()">💡 Teacher Tip</button>
+    <button class="btn-answer" id="btnAnswer" onclick="toggleAnswer()">Show Answer</button>
+  </div>
+</div>
+
+<div class="overview-bar" id="overviewBar"></div>
+
+<script>
+function pvMat(kVal, hVal, tVal, uVal, label) {
+  return `
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="font-size:.8rem;color:var(--muted);font-weight:700;">${label}</div>
+      <div class="pv-mat">
+        <div class="pv-col"><div class="pv-header kg-h">kg</div><div class="pv-value" style="color:var(--accent);">${kVal}</div></div>
+        <div class="pv-divider"></div>
+        <div class="pv-col"><div class="pv-header g-h">100s g</div><div class="pv-value">${hVal}</div></div>
+        <div class="pv-divider"></div>
+        <div class="pv-col"><div class="pv-header g-h">10s g</div><div class="pv-value">${tVal}</div></div>
+        <div class="pv-divider"></div>
+        <div class="pv-col"><div class="pv-header g-h">1s g</div><div class="pv-value">${uVal}</div></div>
+      </div>
+    </div>`;
+}
+
+function equivVis(grams, kg) {
+  return `<div class="equiv-pair">
+    <div class="equiv-box grams">${grams} g</div>
+    <div class="equiv-eq">=</div>
+    <div class="equiv-box kg">${kg} kg</div>
+  </div>
+  <div style="font-size:.8rem;color:var(--muted);text-align:center;">Same mass — different representations</div>`;
+}
+
+function kgGramVis(kg, g, decimal, note) {
+  return '<div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;">' +
+    '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">' +
+      '<div style="background:#0c1620;border:2px solid var(--accent);border-radius:12px;padding:14px 24px;text-align:center;">' +
+        '<div style="font-size:.7rem;font-weight:800;letter-spacing:1px;color:var(--accent);margin-bottom:4px;">KG + G FORM</div>' +
+        '<div style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--text);">' + kg + ' kg and ' + g + ' g</div>' +
+      '</div>' +
+      '<div style="font-size:1.5rem;font-weight:800;color:var(--muted);">=</div>' +
+      '<div style="background:#0c1620;border:2px solid var(--accent2);border-radius:12px;padding:14px 24px;text-align:center;">' +
+        '<div style="font-size:.7rem;font-weight:800;letter-spacing:1px;color:var(--accent2);margin-bottom:4px;">DECIMAL FORM</div>' +
+        '<div style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--accent2);">' + decimal + ' kg</div>' +
+      '</div>' +
+    '</div>' +
+    (note ? '<div style="font-size:.8rem;color:var(--muted);text-align:center;max-width:380px;">' + note + '</div>' : '') +
+  '</div>';
+}
+
+const questions = [
+  // ═══ I DO ═══
+  {
+    phase:'ido', topic:"I Do — Equivalent Mass", skill:"Recognise equivalent g and kg representations", subType:"main",
+    question:"Look at this equivalence pair.\nThe number changes — but the mass does not. Both are correct.",
+    visual: equivVis("1 500", "1.5"),
+    answer:"<strong>1 500 g = 1.5 kg</strong><br>The mass of the object does not change — only the unit and number change.<br>1 500 ÷ 1 000 = 1.5",
+    note:"Key message to emphasise: the number changes, but the mass does not."
+  },
+  {
+    phase:'ido', topic:"I Do — Equivalent Mass", skill:"Recognise equivalent g and kg representations", subType:"p1",
+    question:"Is this equivalence pair correct?\n\n500 g = 0.5 kg",
+    answer:"<strong>YES</strong><br>500 ÷ 1 000 = 0.5<br>So 500 g = 0.5 kg ✓",
+    note:"Students reason through the calculation — 500 ÷ 1 000 = 0.5, so yes, this is correct."
+  },
+  {
+    phase:'ido', topic:"I Do — Equivalent Mass", skill:"Recognise equivalent g and kg representations", subType:"p2",
+    question:"Is this equivalence pair correct?\n\n750 g = 7.5 kg",
+    answer:"<strong>NO</strong><br>750 ÷ 1 000 = 0.75<br>So 750 g = <strong>0.75 kg</strong> (not 7.5 kg)",
+    note:"Common decimal error — moving the point one place instead of three. Great misconception to address explicitly."
+  },
+  {
+    phase:'ido', topic:"I Do — Place Value Mat", skill:"Use place value to convert g to kg", subType:"main",
+    question:"Converting g → kg on the place value mat:\n2 500 g ÷ 1 000 = ? kg\nThe digits shift 3 places to the right.",
+    visual: pvMat("2","5","0","0","2 500 g on the mat"),
+    answer:"2 500 g ÷ 1 000 = <strong>2.5 kg</strong><br>Digits shift <strong>3 places to the right</strong> when dividing by 1 000.",
+    note:"Physically move digits on the chart. Students follow on their own mats."
+  },
+  {
+    phase:'ido', topic:"I Do — Place Value Mat", skill:"Use place value to convert kg to g", subType:"p1",
+    question:"Converting kg → g on the place value mat:\n1.75 kg × 1 000 = ? g\nThe digits shift 3 places to the left.",
+    visual: pvMat("1",".","7","5","1.75 kg"),
+    answer:"1.75 kg × 1 000 = <strong>1 750 g</strong><br>Digits shift <strong>3 places to the left</strong> when multiplying by 1 000.",
+    note:"Contrast with the previous question — dividing shifts right, multiplying shifts left. Students often confuse these."
+  },
+  {
+    phase:'ido', topic:"I Do — Place Value Mat", skill:"Convert between g and kg in both directions", subType:"p2",
+    question:"Converting in both directions:\nA) 3 250 g → ? kg\nB) 0.8 kg → ? g",
+    answer:"A) 3 250 ÷ 1 000 = <strong>3.25 kg</strong><br>B) 0.8 × 1 000 = <strong>800 g</strong>",
+    note:"Both directions in one question — checks students can switch between operations."
+  },
+
+  // ═══ I DO — kg+g combined form ↔ decimal ═══
+  {
+    phase:'ido', topic:"I Do — kg and g to Decimal", skill:"Convert whole-number metric form to decimal", subType:"main",
+    question:"How do we write 7 kg and 418 g as a decimal?\n\nThe grams tell us the decimal part — we need 3 decimal places.",
+    visual: kgGramVis("7","418","7.418","418 g fills all 3 decimal places: 7.418 kg"),
+    answer:"<strong>7 kg and 418 g = 7.418 kg</strong><br>418 g ÷ 1 000 = 0.418<br>So: 7 + 0.418 = 7.418 kg",
+    note:"The key insight: the whole kg become the whole number, and the grams become the decimal part (always 3 decimal places)."
+  },
+  {
+    phase:'ido', topic:"I Do — kg and g to Decimal", skill:"Convert whole-number metric form to decimal", subType:"p1",
+    question:"How do we write 9 kg and 90 g as a decimal?\n\nWatch out — 90 g does NOT give 9.90 kg.",
+    visual: kgGramVis("9","90","9.090","90 g needs a leading zero: 0.090 — so 9.090 kg"),
+    answer:"<strong>9 kg and 90 g = 9.090 kg</strong><br>90 g ÷ 1 000 = 0.090<br>9 + 0.090 = 9.090 kg<br>The zero in the middle matters!",
+    note:"This is the trickiest case — students often write 9.90 or 9.9. Stress that grams always fill 3 decimal places."
+  },
+  {
+    phase:'ido', topic:"I Do — kg and g to Decimal", skill:"Convert whole-number metric form to decimal", subType:"p2",
+    question:"How do we write 3 kg and 50 g as a decimal?\n\nHow many decimal places do we need?",
+    visual: kgGramVis("3","50","3.050","50 g needs a leading zero: 0.050 — so 3.050 kg"),
+    answer:"<strong>3 kg and 50 g = 3.050 kg</strong><br>50 g ÷ 1 000 = 0.050<br>3 + 0.050 = 3.050 kg",
+    note:"Another leading zero case. Ask: why is 3.05 also acceptable? (trailing zeros after the last significant digit)"
+  },
+  {
+    phase:'ido', topic:"I Do — Decimal to kg and g", skill:"Convert decimal form to whole-number metric", subType:"main",
+    question:"How do we write 5.320 kg as kilograms and grams?\n\nThe digits after the decimal point are the grams.",
+    visual: kgGramVis("5","320","5.320","The decimal part 0.320 = 320 g"),
+    answer:"<strong>5.320 kg = 5 kg and 320 g</strong><br>The whole number = kg<br>The decimal part × 1 000 = g<br>0.320 × 1 000 = 320 g",
+    note:"Show this as the reverse of the previous examples. The whole number is the kg, the 3 decimal digits are the grams."
+  },
+  {
+    phase:'ido', topic:"I Do — Decimal to kg and g", skill:"Convert decimal form to whole-number metric", subType:"p1",
+    question:"How do we write 17.02 kg as kilograms and grams?\n\nCareful — only 2 decimal digits shown. What does that mean for grams?",
+    visual: kgGramVis("17","20","17.020","17.02 = 17.020 — the missing zero means 20 g, not 200 g"),
+    answer:"<strong>17.02 kg = 17 kg and 20 g</strong><br>17.02 = 17.020<br>0.020 × 1 000 = 20 g",
+    note:"Students commonly write 200 g here. Stress: 17.02 means 17.020 — only 20 grams, not 200."
+  },
+
+  // ═══ WE DO ═══
+  {
+    phase:'wedo', topic:"We Do — Conversion Practice", skill:"Convert g to kg on mini whiteboards", subType:"main",
+    question:"Convert to kilograms.\nWrite your answer on your whiteboard.\n750 g = ? kg",
+    answer:"750 ÷ 1 000 = <strong>0.75 kg</strong>",
+    note:"First of 10 mini-whiteboard rounds. Do all 10 in sequence — students hold up after each, then you write the pair on the board."
+  },
+  {
+    phase:'wedo', topic:"We Do — Conversion Practice", skill:"Convert kg to g on mini whiteboards", subType:"p1",
+    question:"Convert to grams.\nWrite your answer on your whiteboard.\n1.2 kg = ? g",
+    answer:"1.2 × 1 000 = <strong>1 200 g</strong>",
+    note:"Alternate direction — kg to g. After all 10 rounds, ask: 'What pattern do you notice?'"
+  },
+  {
+    phase:'wedo', topic:"We Do — Conversion Practice", skill:"Convert g to kg", subType:"p2",
+    question:"Convert to kilograms.\n2 750 g = ? kg",
+    answer:"2 750 ÷ 1 000 = <strong>2.75 kg</strong>",
+    note:"Two decimal places result — watch for students writing 2.750 or 27.5."
+  },
+  {
+    phase:'wedo', topic:"We Do — Conversion Practice", skill:"Convert kg to g", subType:"p3",
+    question:"Convert to grams.\n2.25 kg = ? g",
+    answer:"2.25 × 1 000 = <strong>2 250 g</strong>",
+    note:"Multiplying a decimal by 1 000 — digits shift left. Common error: writing 2250.0 without simplifying."
+  },
+  {
+    phase:'wedo', topic:"We Do — Equivalence Challenge", skill:"Convert and reason about g and kg equivalences", subType:"main",
+    question:"A student says 3 500 g and 3.5 kg are NOT the same mass.\nAre they right? Write YES or NO and show working to prove it.",
+    answer:"<strong>No — they are wrong.</strong><br>3 500 ÷ 1 000 = 3.5<br>So 3 500 g = 3.5 kg ✓ — they are exactly the same mass.",
+    note:"Asking students to prove or disprove is much stronger than matching — they must convert and justify."
+  },
+  {
+    phase:'wedo', topic:"We Do — Equivalence Challenge", skill:"Order masses from lightest to heaviest", subType:"p1",
+    question:"Order these masses from lightest to heaviest.\nShow how you decided.\n1.5 kg    800 g    2 250 g    0.75 kg",
+    answer:"Convert all to grams first:<br>1 500 g, 800 g, 2 250 g, 750 g<br>Order: <strong>0.75 kg → 800 g → 1.5 kg → 2 250 g</strong>",
+    note:"Students must convert to the same unit before ordering — reinforce this step explicitly."
+  },
+
+  // ═══ WE DO — kg+g ↔ decimal ═══
+  {
+    phase:'wedo', topic:"We Do — kg and g to Decimal", skill:"Convert whole-number metric to decimal on whiteboards", subType:"main",
+    question:"Write as a decimal kg.\nShow your working on your whiteboard.\n\n8 kg and 850 g = ? kg",
+    answer:"0.850 × 1 000 = 850 g<br>8 + 0.850 = <strong>8.850 kg</strong><br>(also accept 8.85 kg)",
+    note:"First guided round. Accept both 8.85 and 8.850 — discuss why both are correct but 8.850 shows full 3 dp precision."
+  },
+  {
+    phase:'wedo', topic:"We Do — kg and g to Decimal", skill:"Convert whole-number metric to decimal on whiteboards", subType:"p1",
+    question:"Write as a decimal kg.\n\n12 kg and 40 g = ? kg",
+    answer:"0.040 × 1 000 = 40 g<br>12 + 0.040 = <strong>12.040 kg</strong>",
+    note:"The leading zero — students often write 12.40 or 12.4. Hold up boards and specifically check the middle zero."
+  },
+  {
+    phase:'wedo', topic:"We Do — kg and g to Decimal", skill:"Convert whole-number metric to decimal on whiteboards", subType:"p2",
+    question:"Write as a decimal kg.\n\n15 kg and 77 g = ? kg",
+    answer:"0.077 × 1 000 = 77 g<br>15 + 0.077 = <strong>15.077 kg</strong>",
+    note:"Two leading zeros after the decimal point — 77 g = 0.077 kg. Students often write 15.77 or 15.770."
+  },
+  {
+    phase:'wedo', topic:"We Do — Decimal to kg and g", skill:"Convert decimal to whole-number metric on whiteboards", subType:"main",
+    question:"Write as kilograms and grams.\nShow your working on your whiteboard.\n\n6.7 kg = ? kg and ? g",
+    answer:"6.7 = 6.700<br>0.700 × 1 000 = 700 g<br><strong>6 kg and 700 g</strong>",
+    note:"6.7 has only 1 decimal place — students must recognise this means 6.700, so 700 g not 7 g. Common error to address."
+  },
+  {
+    phase:'wedo', topic:"We Do — Decimal to kg and g", skill:"Convert decimal to whole-number metric on whiteboards", subType:"p1",
+    question:"Write as kilograms and grams.\n\n19.008 kg = ? kg and ? g",
+    answer:"0.008 × 1 000 = 8 g<br><strong>19 kg and 8 g</strong>",
+    note:"Very small decimal part — 0.008 kg = 8 g only. Students often write 80 g or 800 g. Check all boards carefully."
+  },
+
+  // ═══ YOU DO ═══
+  {
+    phase:'youdo', topic:"You Do — Conversion Table", skill:"Complete g ↔ kg conversions independently", subType:"main",
+    question:"Complete the conversion table. Show your working.\nA) 500 g = ? kg\nB) 1 750 g = ? kg\nC) 2.4 kg = ? g\nD) 0.65 kg = ? g",
+    answer:"A) 500 ÷ 1 000 = <strong>0.5 kg</strong><br>B) 1 750 ÷ 1 000 = <strong>1.75 kg</strong><br>C) 2.4 × 1 000 = <strong>2 400 g</strong><br>D) 0.65 × 1 000 = <strong>650 g</strong>",
+    note:"Resource 2C style. Look for students who always divide (or always multiply) regardless of direction."
+  },
+  {
+    phase:'youdo', topic:"You Do — Conversion Table", skill:"Complete g ↔ kg conversions independently", subType:"p1",
+    question:"Complete these conversions. Show your working.\nA) 3 000 g = ? kg\nB) 4 500 g = ? kg\nC) 1.8 kg = ? g\nD) 3.25 kg = ? g",
+    answer:"A) 3 000 ÷ 1 000 = <strong>3 kg</strong><br>B) 4 500 ÷ 1 000 = <strong>4.5 kg</strong><br>C) 1.8 × 1 000 = <strong>1 800 g</strong><br>D) 3.25 × 1 000 = <strong>3 250 g</strong>",
+    note:"Slightly larger values — if students get A and B easily but struggle with C and D, the issue is multiplying by 1 000 with decimals."
+  },
+  {
+    phase:'youdo', topic:"You Do — Explanation Sentences", skill:"Explain equivalence in words", subType:"main",
+    question:"Write an explanation sentence for this equivalence:\n2 500 g = 2.5 kg\nUse the words 'equivalent', 'divide' and 'mass' in your sentence.",
+    answer:"Example: 'These are <strong>equivalent</strong> representations of the same <strong>mass</strong> — to convert grams to kilograms, I <strong>divide</strong> by 1 000, so 2 500 ÷ 1 000 = 2.5 kg.'",
+    note:"Mirrors the explanation sentences in Resource 2C. Look for students using all three key words correctly."
+  },
+  {
+    phase:'youdo', topic:"You Do — Exit Ticket", skill:"Distinguish equivalent from non-equivalent representations", subType:"main",
+    question:"Exit Ticket — True or False?\nWrite T or F and one justification sentence.",
+    answer:"<strong>False.</strong><br>'2.5 kg and 2 500 g are the same mass — 2 500 ÷ 1 000 = 2.5, so they are equivalent representations.'",
+    note:"Cold call 3 students to share. Collect to inform next lesson planning."
+  },
+  {
+    phase:'youdo', topic:"You Do — Exit Ticket", skill:"Apply conversion knowledge", subType:"p1",
+    question:"Challenge:\nA recipe needs 1.25 kg of flour.\nYour kitchen scales measure in grams.\nHow many grams of flour do you need?",
+    answer:"1.25 × 1 000 = <strong>1 250 g</strong>",
+    note:"Real-world context makes the conversion meaningful. Bridges to Lesson 4 problem solving."
+  },
+  // ═══ YOU DO — kg+g ↔ decimal ═══
+  {
+    phase:'youdo', topic:"You Do — kg and g to Decimal", skill:"Convert whole-number metric to decimal independently", subType:"main",
+    question:"Write each measurement as a decimal.\nShow your working.\n\nA) 4 kg and 250 g = ? kg\nB) 11 kg and 8 g = ? kg\nC) 2 kg and 500 g = ? kg",
+    answer:"A) 4 + 0.250 = <strong>4.250 kg</strong><br>B) 11 + 0.008 = <strong>11.008 kg</strong><br>C) 2 + 0.500 = <strong>2.500 kg</strong> (or 2.5 kg)",
+    note:"B is the hardest — only 8 g means 0.008, not 0.08. If students get A and C but not B, the issue is place value of grams."
+  },
+  {
+    phase:'youdo', topic:"You Do — Decimal to kg and g", skill:"Convert decimal to whole-number metric independently", subType:"p1",
+    question:"Write each measurement as kilograms and grams.\nShow your working.\n\nA) 3.725 kg = ? kg and ? g\nB) 8.5 kg = ? kg and ? g\nC) 14.06 kg = ? kg and ? g",
+    answer:"A) 0.725 × 1 000 = <strong>3 kg and 725 g</strong><br>B) 8.5 = 8.500 → 0.500 × 1 000 = <strong>8 kg and 500 g</strong><br>C) 14.06 = 14.060 → 0.060 × 1 000 = <strong>14 kg and 60 g</strong>",
+    note:"B and C both require students to recognise missing decimal places. C is the hardest — 14.06 = 60 g not 6 g."
+  },
+  {
+    phase:'youdo', topic:"You Do — Both Directions", skill:"Convert in both directions and check", subType:"p2",
+    question:"True or False? Write T or F and show working to prove it.\n\nA) 5 kg and 32 g = 5.32 kg\nB) 9.070 kg = 9 kg and 70 g\nC) 3 kg and 8 g = 3.800 kg",
+    answer:"A) <strong>False.</strong> 32 g = 0.032, so 5.032 kg (not 5.32)<br>B) <strong>True.</strong> 0.070 × 1 000 = 70 g<br>C) <strong>False.</strong> 3 kg and 8 g = 3.008 kg (not 3.800)",
+    note:"All three target common errors. A and C are false — both test whether students confuse the position of grams in the decimal."
+  }
+];
+
+let current=0, answerVisible=false, noteVisible=false;
+let visited=new Set();
+const TOTAL=questions.length;
+const phaseStarts={ido:questions.findIndex(q=>q.phase==='ido'),wedo:questions.findIndex(q=>q.phase==='wedo'),youdo:questions.findIndex(q=>q.phase==='youdo')};
+
+function subBadgeInfo(t){const m={main:{cls:'main',label:'★ Teacher Models'},p1:{cls:'p1',label:'▸ Practice 1'},p2:{cls:'p2',label:'▸ Practice 2'},p3:{cls:'p3',label:'▸ Practice 3'}};return m[t]||m.main;}
+
+function render(idx){
+  const q=questions[idx];
+  answerVisible=false;noteVisible=false;
+  const phaseClass={ido:'ido',wedo:'wedo',youdo:'youdo'};
+  const qNum=document.getElementById('qNum');
+  qNum.textContent=idx+1;
+  qNum.className='q-num '+(phaseClass[q.phase]||'');
+  document.getElementById('qTopic').textContent=q.topic;
+  document.getElementById('qSkill').textContent=q.skill;
+  document.getElementById('topicTag').textContent=q.topic;
+  document.getElementById('questionText').textContent=q.question;
+  const sb=subBadgeInfo(q.subType);
+  const badge=document.getElementById('subBadge');
+  badge.className='sub-badge '+sb.cls;badge.textContent=sb.label;
+  const va=document.getElementById('visualAid');
+  if(q.visual){va.innerHTML=q.visual;va.style.display='flex';}else va.style.display='none';
+  const og=document.getElementById('optionsGrid');
+  if(q.options){og.innerHTML=q.options.map(o=>`<div class="option">${o}</div>`).join('');og.style.display='grid';}else og.style.display='none';
+  document.getElementById('answerBox').classList.remove('show');
+  document.getElementById('answerText').innerHTML=q.answer;
+  document.getElementById('teacherNote').classList.remove('show');
+  document.getElementById('teacherNote').innerHTML=`<strong>Teacher tip:</strong> ${q.note}`;
+  document.getElementById('btnAnswer').textContent='Show Answer';
+  document.getElementById('btnNote').textContent='💡 Teacher Tip';
+  const isIdo=q.phase==='ido';
+  document.getElementById('wbHint').style.display=isIdo?'none':'';
+  document.getElementById('btnNote').style.display=isIdo?'none':'';
+  document.getElementById('btnAnswer').textContent=isIdo?'Reveal':'Show Answer';
+  document.getElementById('btnPrev').disabled=idx===0;
+  document.getElementById('btnNext').disabled=idx===TOTAL-1;
+  const pct=((idx+1)/TOTAL)*100;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`${idx+1} of ${TOTAL}`;
+  document.getElementById('qCounter').textContent=`Q${idx+1} / ${TOTAL}`;
+  document.querySelectorAll('.phase-tab').forEach(t=>t.classList.toggle('active',t.dataset.phase===q.phase));
+  updateDots(idx);visited.add(idx);
+}
+function toggleAnswer(){answerVisible=!answerVisible;document.getElementById('answerBox').classList.toggle('show',answerVisible);document.getElementById('btnAnswer').textContent=answerVisible?'Hide Answer':'Show Answer';}
+function toggleNote(){noteVisible=!noteVisible;document.getElementById('teacherNote').classList.toggle('show',noteVisible);document.getElementById('btnNote').textContent=noteVisible?'✕ Hide Tip':'💡 Teacher Tip';}
+function navigate(dir){current=Math.max(0,Math.min(TOTAL-1,current+dir));render(current);}
+function jumpToPhase(phase){const idx=phaseStarts[phase];if(idx>=0){current=idx;render(current);}}
+function jumpTo(idx){current=idx;render(idx);}
+function buildDots(){const bar=document.getElementById('overviewBar');bar.innerHTML=questions.map((q,i)=>`<div class="dot ${q.phase}-dot" id="dot${i}" onclick="jumpTo(${i})" title="Q${i+1}: ${q.topic}">${i+1}</div>`).join('');}
+function updateDots(active){questions.forEach((_,i)=>{const d=document.getElementById('dot'+i);d.classList.toggle('active',i===active);d.classList.toggle('visited',visited.has(i)&&i!==active);});}
+buildDots();render(0);
+</script>
+</body>
+</html>

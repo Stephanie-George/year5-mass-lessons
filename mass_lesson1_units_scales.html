@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 5 Mass — Lesson 1: Units & Reading Scales</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1923;
+    --card: #162030;
+    --accent: #f5c842;
+    --accent2: #4ecdc4;
+    --accent3: #ff6b6b;
+    --accent4: #a78bfa;
+    --text: #f0f4f8;
+    --muted: #8899aa;
+    --border: #1e3048;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+
+  header { width: 100%; background: var(--card); border-bottom: 3px solid var(--accent); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header h1 { font-family: 'Syne', sans-serif; font-size: 1.4rem; color: var(--accent); }
+  header .meta { font-size: .8rem; color: var(--muted); text-align:right; }
+
+  .progress-wrap { width: 100%; max-width: 900px; padding: 16px 24px 0; }
+  .progress-label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+  .progress-bar { background: #1e3048; border-radius: 99px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 99px; transition: width .5s ease; }
+
+  /* Phase tabs */
+  .phase-tabs { display: flex; gap: 8px; width: 100%; max-width: 900px; padding: 16px 24px 0; flex-wrap: wrap; }
+  .phase-tab { font-family: 'Syne', sans-serif; font-size: .75rem; font-weight: 700; padding: 6px 16px; border-radius: 99px; border: 2px solid var(--border); color: var(--muted); cursor: pointer; transition: all .2s; background: transparent; letter-spacing: .5px; }
+  .phase-tab.active { color: #111; }
+  .phase-tab[data-phase="ido"].active  { background: var(--accent4); border-color: var(--accent4); }
+  .phase-tab[data-phase="wedo"].active { background: var(--accent2); border-color: var(--accent2); }
+  .phase-tab[data-phase="youdo"].active{ background: var(--accent);  border-color: var(--accent); }
+
+  main { width: 100%; max-width: 900px; padding: 20px 24px; flex: 1; }
+
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 32px 36px; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden; min-height: 300px; }
+  .card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; background:radial-gradient(circle,rgba(78,205,196,.07) 0%,transparent 70%); pointer-events:none; }
+
+  .q-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .q-num { background: var(--accent); color: #111; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 800; flex-shrink:0; }
+  .q-num.ido  { background: var(--accent4); }
+  .q-num.wedo { background: var(--accent2); }
+  .q-num.youdo{ background: var(--accent); }
+  .q-meta { display: flex; flex-direction: column; gap: 2px; }
+  .q-topic { font-size: .75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); }
+  .q-skill { font-size: .7rem; color: var(--muted); }
+
+  .sub-badge { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+  .sub-badge.main  { background: rgba(167,139,250,.2); color: var(--accent4); }
+  .sub-badge.p1    { background: rgba(78,205,196,.2);  color: var(--accent2); }
+  .sub-badge.p2    { background: rgba(255,107,107,.2); color: var(--accent3); }
+  .sub-badge.p3    { background: rgba(245,200,66,.2);  color: var(--accent); }
+
+  .question-text { font-size: 1.5rem; font-weight: 800; line-height: 1.4; white-space: pre-line; }
+
+  .visual-aid { background: #0c1620; border: 1.5px solid var(--border); border-radius: 12px; padding: 20px 24px; display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
+
+  /* Unit anchor chart */
+  .unit-chart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+  .unit-card { background: #0c1620; border-radius: 12px; padding: 14px 10px; text-align: center; border-top: 4px solid; }
+  .unit-card.mg { border-color: #a78bfa; }
+  .unit-card.g  { border-color: #4ecdc4; }
+  .unit-card.kg { border-color: #f5c842; }
+  .unit-card.t  { border-color: #ff6b6b; }
+  .unit-card .unit-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+  .unit-card.mg .unit-name { color: #a78bfa; }
+  .unit-card.g  .unit-name { color: #4ecdc4; }
+  .unit-card.kg .unit-name { color: #f5c842; }
+  .unit-card.t  .unit-name { color: #ff6b6b; }
+  .unit-card .unit-eg { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+
+  /* Scale display */
+  .scale-display { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scale-label { font-size: .8rem; color: var(--muted); font-weight: 700; }
+  .scale-reading { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent2); background: #0c1620; border: 2px solid var(--border); border-radius: 10px; padding: 10px 28px; letter-spacing: 2px; }
+
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .option { background: #0c1620; border: 2px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: .95rem; font-weight: 700; color: var(--text); }
+
+  .answer-box { background: linear-gradient(135deg,rgba(245,200,66,.1),rgba(78,205,196,.07)); border: 2px solid var(--accent); border-radius: 14px; padding: 16px 22px; display: none; animation: fadeIn .3s ease; }
+  .answer-box.show { display: block; }
+  .answer-label { font-size: .68rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .answer-text { font-size: 1.05rem; font-weight: 700; line-height: 1.6; }
+
+  .teacher-note { background: rgba(255,107,107,.07); border-left: 4px solid var(--accent3); border-radius: 8px; padding: 12px 16px; font-size: .85rem; color: var(--muted); display: none; }
+  .teacher-note.show { display: block; }
+  .teacher-note strong { color: var(--accent3); }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0 24px 20px; width: 100%; max-width: 900px; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .88rem; border: none; border-radius: 10px; padding: 11px 20px; cursor: pointer; transition: transform .1s, opacity .2s; }
+  button:active { transform: scale(.96); }
+  .btn-answer { background: var(--accent); color: #111; }
+  .btn-note   { background: transparent; border: 2px solid var(--accent3); color: var(--accent3); }
+  .btn-prev   { background: transparent; border: 2px solid var(--border); color: var(--muted); }
+  .btn-next   { background: var(--accent2); color: #111; }
+  button:disabled { opacity: .3; cursor: not-allowed; }
+  .q-counter { font-size: .85rem; color: var(--muted); font-weight: 700; }
+
+  .overview-bar { width: 100%; max-width: 900px; padding: 0 24px 24px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .dot { width: 30px; height: 30px; border-radius: 8px; background: #1e3048; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .62rem; font-weight: 800; color: var(--muted); cursor: pointer; transition: all .2s; }
+  .dot.active  { background: var(--accent); border-color: var(--accent); color: #111; }
+  .dot.visited { border-color: var(--accent2); color: var(--accent2); }
+  .dot.ido-dot   { border-color: rgba(167,139,250,.4); }
+  .dot.wedo-dot  { border-color: rgba(78,205,196,.35); }
+  .dot.youdo-dot { border-color: rgba(245,200,66,.4); }
+
+  .whiteboard-hint { font-size: .75rem; color: var(--muted); display: flex; align-items: center; gap: 6px; padding: 0 24px 8px; width: 100%; max-width: 900px; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+  @media(max-width:600px) { .card{padding:22px 18px;} .question-text{font-size:1.2rem;} .options-grid{grid-template-columns:1fr;} .unit-chart{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚖️ Year 5 Mass — Lesson 1</h1>
+    <div style="font-size:.8rem;color:var(--muted);">Units of Mass &amp; Reading Scales</div>
+  </div>
+  <div class="meta" id="topicTag"></div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label"><span>Progress</span><span id="progressText"></span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="phase-tabs">
+  <button class="phase-tab" data-phase="ido"   onclick="jumpToPhase('ido')">★ I Do</button>
+  <button class="phase-tab" data-phase="wedo"  onclick="jumpToPhase('wedo')">▸ We Do</button>
+  <button class="phase-tab" data-phase="youdo" onclick="jumpToPhase('youdo')">✎ You Do</button>
+</div>
+
+<main>
+  <div class="card">
+    <div class="q-header">
+      <div class="q-num" id="qNum">1</div>
+      <div class="q-meta">
+        <div class="q-topic" id="qTopic"></div>
+        <div class="q-skill" id="qSkill"></div>
+      </div>
+      <div class="sub-badge" id="subBadge"></div>
+    </div>
+    <div class="question-text" id="questionText"></div>
+    <div class="visual-aid" id="visualAid" style="display:none"></div>
+    <div class="options-grid" id="optionsGrid" style="display:none"></div>
+    <div class="answer-box" id="answerBox"><div class="answer-label">✓ Answer</div><div class="answer-text" id="answerText"></div></div>
+    <div class="teacher-note" id="teacherNote"></div>
+  </div>
+</main>
+
+<div class="whiteboard-hint">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+  <span id="wbHint">Students write answers on mini whiteboards — reveal answer to check</span>
+</div>
+
+<div class="controls">
+  <div class="btn-group">
+    <button class="btn-prev" id="btnPrev" onclick="navigate(-1)">← Prev</button>
+    <button class="btn-next" id="btnNext" onclick="navigate(1)">Next →</button>
+  </div>
+  <div class="q-counter" id="qCounter"></div>
+  <div class="btn-group">
+    <button class="btn-note" id="btnNote" onclick="toggleNote()">💡 Teacher Tip</button>
+    <button class="btn-answer" id="btnAnswer" onclick="toggleAnswer()">Show Answer</button>
+  </div>
+</div>
+
+<div class="overview-bar" id="overviewBar"></div>
+
+<script>
+const unitChart = `
+  <div class="unit-chart">
+    <div class="unit-card mg"><div class="unit-name">mg</div><div class="unit-eg">milligram<br>grain of salt<br>medicine tablet</div></div>
+    <div class="unit-card g"><div class="unit-name">g</div><div class="unit-eg">gram<br>paperclip<br>10-cent coin</div></div>
+    <div class="unit-card kg"><div class="unit-name">kg</div><div class="unit-eg">kilogram<br>bag of flour<br>large textbook</div></div>
+    <div class="unit-card t"><div class="unit-name">t</div><div class="unit-eg">tonne<br>small car<br>elephant</div></div>
+  </div>
+  <div style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;">1 kg = 1 000 g &nbsp;|&nbsp; 1 t = 1 000 kg</div>`;
+
+function scaleVis(reading, unit) {
+  return `<div class="scale-display">
+    <div class="scale-label">Digital Scale Display</div>
+    <div class="scale-reading">${reading} <span style="font-size:1.2rem;">${unit}</span></div>
+    <div style="font-size:.8rem;color:var(--muted);">What is the mass shown?</div>
+  </div>`;
+}
+
+const questions = [
+
+  // ═══════════ I DO ═══════════
+  {
+    phase: 'ido',
+    topic: "I Do — Explicit Teaching",
+    skill: "Introduce the four units of mass",
+    subType: "main",
+    question: "The four units of mass from smallest to largest:",
+    visual: unitChart,
+    answer: "<strong>mg → g → kg → t</strong><br>milligram → gram → kilogram → tonne<br><br>Write: 1 kg = 1 000 g and 1 t = 1 000 kg. Leave this chart visible for the whole unit.",
+    note: "Build this with the class aloud — point to each unit and give the real-world example. Students copy into books."
+  },
+  {
+    phase: 'ido',
+    topic: "I Do — Explicit Teaching",
+    skill: "Choose the most appropriate unit",
+    subType: "main",
+    question: "A 10-cent coin has a mass of about 5 g.\n\nWhy is grams the best unit here?",
+    options: ["milligrams (mg)", "grams (g)", "kilograms (kg)", "tonnes (t)"],
+    answer: "<strong>grams (g)</strong><br>Always choose the unit that gives a sensible number. ",
+    note: "This is teacher modelling — think aloud every step. Students listen and watch, not answering yet."
+  },
+  {
+    phase: 'ido',
+    topic: "I Do — Explicit Teaching",
+    skill: "Choose the most appropriate unit",
+    subType: "p1",
+    question: "A bag of flour has a mass of about 1 kg.\n\nWhy is kilograms the best unit here?",
+    options: ["milligrams (mg)", "grams (g)", "kilograms (kg)", "tonnes (t)"],
+    answer: "<strong>kilograms (kg)</strong><br>1 kg — a sensible, convenient number. ",
+    note: "Keep the think-aloud going — model your reasoning process, not just the answer."
+  },
+  {
+    phase: 'ido',
+    topic: "I Do — Explicit Teaching",
+    skill: "Choose the most appropriate unit",
+    subType: "p2",
+    question: "A truck has a mass of about 4 t.\n\nWhy is tonnes the best unit here?",
+    options: ["milligrams (mg)", "grams (g)", "kilograms (kg)", "tonnes (t)"],
+    answer: "<strong>tonnes (t)</strong><br>4 t — writing 4 000 kg for everyday use is impractical. ",
+    note: "Write 4 000 kg on the board and ask: 'Would you want to write that every time?' Makes the point clearly."
+  },
+  {
+    phase: 'ido',
+    topic: "I Do — Explicit Teaching",
+    skill: "Choose the most appropriate unit",
+    subType: "p3",
+    question: "A medicine tablet has a mass of about 500 mg.\n\nWhy is milligrams the best unit here?",
+    options: ["milligrams (mg)", "grams (g)", "kilograms (kg)", "tonnes (t)"],
+    answer: "<strong>milligrams (mg)</strong><br>500 mg — medicine doses are always written in mg for precision. ",
+    note: "mg is the trickiest — the medicine context makes it concrete and memorable."
+  },
+
+
+  // ═══════════ WE DO ═══════════
+  {
+    phase: 'wedo',
+    topic: "We Do — Resource 1A Sort Cards",
+    skill: "Justify the most appropriate unit of mass",
+    subType: "main",
+    question: "Resource 1A — Sort Card:\n\nA humpback whale.\n\nWhich unit? Write it AND one reason why on your whiteboard.",
+    answer: "<strong>Tonnes (t)</strong><br>A humpback whale is about 30 t — writing 30 000 kg would be an awkward, inconvenient number.",
+    note: "Hold up sort cards one at a time. Students write unit AND reason — not just the letter. Discuss any disagreements as a class."
+  },
+  {
+    phase: 'wedo',
+    topic: "We Do — Resource 1A Sort Cards",
+    skill: "Justify the most appropriate unit of mass",
+    subType: "p1",
+    question: "Resource 1A — Sort Card:\n\nA vitamin tablet.\n\nWhich unit? Write it AND one reason why on your whiteboard.",
+    answer: "<strong>Milligrams (mg)</strong><br>A tablet is typically 500 mg — in grams that would be 0.5 g, which is less intuitive for medicine.",
+    note: "mg is the trickiest unit — students often default to grams. Push them to justify rather than guess."
+  },
+  {
+    phase: 'wedo',
+    topic: "We Do — Resource 1A Sort Cards",
+    skill: "Justify the most appropriate unit of mass",
+    subType: "p2",
+    question: "Resource 1A — Sort Card:\n\nA loaf of bread.\n\nTwo students disagree:\nSam says grams. Alex says kilograms.\nWho is right? Write your answer and explain.",
+    answer: "<strong>Both can be right!</strong><br>A loaf is about 700 g or 0.7 kg — both give sensible numbers.<br>This is one of the ambiguous cards — discuss as a class.",
+    note: "Intentionally ambiguous — the point is that both are reasonable and students should justify their choice, not just pick one."
+  },
+  {
+    phase: 'wedo',
+    topic: "We Do — Group Weighing",
+    skill: "Estimate and measure mass using scales",
+    subType: "main",
+    question: "Estimate the mass of your pencil case in grams.\nWrite your estimate on your whiteboard.\n\nThen weigh it. Record the mass in grams on Resource 1C.\nWas your estimate close?",
+    answer: "Estimates will vary. Typical pencil case: <strong>200–400 g</strong><br>Discuss: was the unit you chose still the best one after measuring?",
+    note: "Key reflection: 'Is the unit you chose still the best one now you know the actual mass?' This is the heart of the lesson."
+  },
+
+  // ═══════════ YOU DO ═══════════
+  {
+    phase: 'youdo',
+    topic: "You Do — Odd One Out",
+    skill: "Reason about appropriate units of mass",
+    subType: "main",
+    question: "Resource 1B — Odd One Out:\n\nWhich object does not belong? Write it and explain why.\n\nA paperclip   A coin   A feather   A bag of flour",
+    answer: "<strong>A bag of flour</strong> does not belong.<br>The others are all measured in grams — a bag of flour is measured in kilograms.",
+    note: "Students complete all 4 groups on Resource 1B. Look for reasoning that mentions the unit, not just the size of the object."
+  },
+  {
+    phase: 'youdo',
+    topic: "You Do — Exit Ticket",
+    skill: "Recall units from smallest to largest + real-world example",
+    subType: "main",
+    question: "Exit Ticket:\n\n1. Write the four units of mass from smallest to largest.\n2. Name ONE object you would measure in tonnes and explain why in one sentence.",
+    answer: "1. <strong>mg → g → kg → t</strong><br>2. Any valid tonne example, e.g. 'A car is measured in tonnes because it is thousands of kilograms — using kg would give a very large number.'",
+    note: "Collect exit slips to inform next lesson. Look for students who still confuse g and kg ordering."
+  },
+  {
+    phase: 'youdo',
+    topic: "You Do — Exit Ticket",
+    skill: "Apply unit knowledge",
+    subType: "p1",
+    question: "Challenge: A student says\n'My dog weighs 8 000 grams.'\n\nAre they correct? Write a better way to express this mass.",
+    answer: "They are <strong>correct but not convenient</strong>.<br>8 000 g = <strong>8 kg</strong> — kilograms is a much more practical unit for a dog's mass.",
+    note: "Bridges to Lesson 2 — technically correct but introduces the idea of equivalent, more sensible representations."
+  }
+];
+
+let current = 0;
+let answerVisible = false;
+let noteVisible = false;
+let visited = new Set();
+const TOTAL = questions.length;
+
+const phaseStarts = {
+  ido:    questions.findIndex(q => q.phase === 'ido'),
+  wedo:   questions.findIndex(q => q.phase === 'wedo'),
+  youdo:  questions.findIndex(q => q.phase === 'youdo'),
+};
+
+function subBadgeInfo(t) {
+  const map = { main:{cls:'main',label:'★ Teacher Models'}, p1:{cls:'p1',label:'▸ Practice 1'}, p2:{cls:'p2',label:'▸ Practice 2'}, p3:{cls:'p3',label:'▸ Practice 3'} };
+  return map[t] || map.main;
+}
+
+function render(idx) {
+  const q = questions[idx];
+  answerVisible = false; noteVisible = false;
+
+  const phaseClass = { ido:'ido', wedo:'wedo', youdo:'youdo' };
+  const qNum = document.getElementById('qNum');
+  qNum.textContent = idx + 1;
+  qNum.className = 'q-num ' + (phaseClass[q.phase] || '');
+
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qSkill').textContent = q.skill;
+  document.getElementById('topicTag').textContent = q.topic;
+  document.getElementById('questionText').textContent = q.question;
+
+  const sb = subBadgeInfo(q.subType);
+  const badge = document.getElementById('subBadge');
+  badge.className = 'sub-badge ' + sb.cls;
+  badge.textContent = sb.label;
+
+  const va = document.getElementById('visualAid');
+  if (q.visual) { va.innerHTML = q.visual; va.style.display = 'flex'; }
+  else va.style.display = 'none';
+
+  const og = document.getElementById('optionsGrid');
+  if (q.options) { og.innerHTML = q.options.map(o=>`<div class="option">${o}</div>`).join(''); og.style.display = 'grid'; }
+  else og.style.display = 'none';
+
+  document.getElementById('answerBox').classList.remove('show');
+  document.getElementById('answerText').innerHTML = q.answer;
+  document.getElementById('teacherNote').classList.remove('show');
+  document.getElementById('teacherNote').innerHTML = `<strong>Teacher tip:</strong> ${q.note}`;
+  document.getElementById('btnAnswer').textContent = 'Show Answer';
+  // Hide whiteboard hint and teacher tip during I Do
+  const isIdo = q.phase === 'ido';
+  document.getElementById('wbHint').style.display = isIdo ? 'none' : '';
+  document.getElementById('btnNote').style.display = isIdo ? 'none' : '';
+  document.getElementById('btnAnswer').textContent = isIdo ? 'Reveal' : 'Show Answer';
+  document.getElementById('btnNote').textContent = '💡 Teacher Tip';
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === TOTAL - 1;
+
+  const pct = ((idx+1)/TOTAL)*100;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `${idx+1} of ${TOTAL}`;
+  document.getElementById('qCounter').textContent = `Q${idx+1} / ${TOTAL}`;
+
+  // Update phase tabs
+  document.querySelectorAll('.phase-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.phase === q.phase);
+  });
+
+  updateDots(idx);
+  visited.add(idx);
+}
+
+function toggleAnswer() {
+  answerVisible = !answerVisible;
+  document.getElementById('answerBox').classList.toggle('show', answerVisible);
+  document.getElementById('btnAnswer').textContent = answerVisible ? 'Hide Answer' : 'Show Answer';
+}
+function toggleNote() {
+  noteVisible = !noteVisible;
+  document.getElementById('teacherNote').classList.toggle('show', noteVisible);
+  document.getElementById('btnNote').textContent = noteVisible ? '✕ Hide Tip' : '💡 Teacher Tip';
+}
+function navigate(dir) {
+  current = Math.max(0, Math.min(TOTAL-1, current+dir));
+  render(current);
+}
+function jumpToPhase(phase) {
+  const idx = phaseStarts[phase];
+  if (idx >= 0) { current = idx; render(current); }
+}
+function jumpTo(idx) { current = idx; render(idx); }
+
+function buildDots() {
+  const bar = document.getElementById('overviewBar');
+  bar.innerHTML = questions.map((q,i) => {
+    const phaseClass = q.phase + '-dot';
+    return `<div class="dot ${phaseClass}" id="dot${i}" onclick="jumpTo(${i})" title="Q${i+1}: ${q.topic}">${i+1}</div>`;
+  }).join('');
+}
+function updateDots(active) {
+  questions.forEach((_,i) => {
+    const d = document.getElementById('dot'+i);
+    d.classList.toggle('active', i===active);
+    d.classList.toggle('visited', visited.has(i) && i!==active);
+  });
+}
+
+buildDots();
+render(0);
+</script>
+</body>
+</html>
